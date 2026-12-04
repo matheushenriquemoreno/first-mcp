@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "estoque-moveis": {
+      "type": "http",
+      "url": "https://mcp.devmoreno.com.br"
+    }
+  }
+}

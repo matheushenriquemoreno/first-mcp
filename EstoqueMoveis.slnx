@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EstoqueMoveis.Application/EstoqueMoveis.Application.csproj" />
+    <Project Path="src/EstoqueMoveis.Domain/EstoqueMoveis.Domain.csproj" />
+    <Project Path="src/EstoqueMoveis.Infrastructure/EstoqueMoveis.Infrastructure.csproj" />
+    <Project Path="src/EstoqueMoveis.McpServer/EstoqueMoveis.McpServer.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EstoqueMoveis.Domain.Tests/EstoqueMoveis.Domain.Tests.csproj" />
+    <Project Path="tests/EstoqueMoveis.McpServer.Tests/EstoqueMoveis.McpServer.Tests.csproj" />
+    <Project Path="tests/EstoqueMoveis.Application.Tests/EstoqueMoveis.Application.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,53 @@
+name: estoque-moveis
+
+services:
+  mongo:
+    image: mongo:8.0
+    container_name: estoque-moveis-mongo
+    restart: unless-stopped
+    ports:
+      - "${MONGO_PORT:-27017}:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:-admin}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:-admin123}
+      MONGO_INITDB_DATABASE: ${MONGO_DATABASE:-estoque_moveis}
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  mongo-express:
+    image: mongo-express:1.0.2-20
+    container_name: estoque-moveis-mongo-express
+    ports:
+      - "8081:8081"
+    environment:
+      ME_CONFIG_MONGODB_URL: "mongodb://${MONGO_USER:-admin}:${MONGO_PASSWORD:-admin123}@mongo:27017/?authSource=admin"
+      ME_CONFIG_BASICAUTH: "false"
+      ME_CONFIG_SITE_BASEURL: "/"
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  # Servidor MCP HTTP empacotado para hospedagem de teste.
+  # Sobe com: docker compose --profile app up -d --build
+  # Sem a connection string abaixo ele usa o repositório em memória.
+  mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: estoque-moveis-mcp
+    restart: unless-stopped
+    profiles: ["app"]
+    ports:
+      - "${MCP_PORT:-8080}:8080"
+    environment:
+      Estoque__SementeAutomatica: "true"
+      # Estoque__Mongo__ConnectionString: "mongodb://${MONGO_USER:-admin}:${MONGO_PASSWORD:-admin123}@mongo:27017/?authSource=admin"
+
+volumes:
+  mongo_data:

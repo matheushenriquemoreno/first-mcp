@@ -1,0 +1,12 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "estoque-moveis": {
+        "type": "remote",
+        "url": "https://mcp.devmoreno.com.br",
+        "oauth": false
+      }
+    }
+  }
+}
