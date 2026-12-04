@@ -1,13 +1,20 @@
 # Estoque Móveis — cliente MCP remoto
 
-Este projeto está configurado para consumir o servidor MCP remoto em
-<https://mcp.devmoreno.com.br>. As configurações do OpenCode e do VS Code não
-iniciam mais uma instância local nem dependem de MongoDB local.
+Este repositório foi criado visando de estudos sobre o **Model Context Protocol
+(MCP)**. A ideia é aprender, de forma prática, como construir um servidor MCP
+em .NET e acompanhar todo o caminho entre a primeira configuração local e uma
+publicação em um ambiente acessível pela internet.
 
-O repositório ainda contém a implementação .NET original para desenvolvimento e
-testes locais, mas ela não é registrada como MCP padrão nos clientes.
+Durante o projeto, exploramos a criação de **tools, resources e prompts**, a
+integração com clientes como OpenCode e VS Code, o uso de MongoDB ou memória
+para persistência, os transportes stdio e HTTP, testes com o MCP Inspector,
+empacotamento com Docker e publicação da imagem em produção.
 
-O servidor fala **stdio** (padrão, ideal para uso local no Codex e VS Code) e **HTTP** (para testes, integrações e hospedagem), a partir do mesmo executável.
+O servidor atualmente publicado pode ser acessado em
+<https://mcp.devmoreno.com.br>. A implementação local continua no repositório
+para quem quiser estudar, executar os exemplos, modificar o código e repetir
+o processo completo em seu próprio ambiente.
+.
 
 ## Arquitetura
 
